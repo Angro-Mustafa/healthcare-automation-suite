@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="OrangeHRM API Test Suite"
+       parallel="methods"
+       thread-count="2"
+       verbose="2">
+
+    <test name="OrangeHRM Core API Tests">
+        <classes>
+            <class name="com.healthcare.tests.EmployeeApiTest"/>
+            <class name="com.healthcare.tests.AdminApiTest"/>
+            <class name="com.healthcare.tests.LeaveApiTest"/>
+            <class name="com.healthcare.tests.RecruitmentApiTest"/>
+            <class name="com.healthcare.tests.JobApiTest"/>
+        </classes>
+    </test>
+
+</suite>

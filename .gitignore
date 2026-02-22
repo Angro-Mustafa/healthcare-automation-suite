@@ -1,0 +1,36 @@
+# ==================== IDE ====================
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+
+# ==================== Java / Maven ====================
+api-tests/target/
+*.class
+*.jar
+*.war
+
+# ==================== Node.js ====================
+ui-tests/node_modules/
+ui-tests/dist/
+
+# ==================== Test Results ====================
+ui-tests/test-results/
+ui-tests/playwright-report/
+ui-tests/allure-results/
+ui-tests/allure-report/
+api-tests/target/allure-results/
+allure-report/
+allure-results/
+
+# ==================== Docker ====================
+docker-compose.override.yml
+
+# ==================== OS ====================
+.DS_Store
+Thumbs.db
+
+# ==================== Environment ====================
+.env
+.env.local

@@ -1,0 +1,59 @@
+name: Healthcare Automation Suite CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  ui-tests:
+    name: "🎭 UI Tests (Playwright)"
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: ui-tests/package-lock.json
+
+      - name: Install dependencies
+        working-directory: ./ui-tests
+        run: npm ci || npm install
+
+      - name: Install Playwright browsers
+        working-directory: ./ui-tests
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright Tests
+        working-directory: ./ui-tests
+        run: npx playwright test
+        env:
+          BASE_URL: https://opensource-demo.orangehrmlive.com/web/index.php/
+
+  api-tests:
+    name: "🔌 API Tests (REST Assured)"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: Run API Tests
+        working-directory: ./api-tests
+        run: mvn clean test
